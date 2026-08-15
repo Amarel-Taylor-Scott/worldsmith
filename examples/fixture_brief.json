@@ -1,0 +1,19 @@
+{
+  "name": "Mistfall Monastery",
+  "mood": "a foggy island refuge, bells over cold water",
+  "theme": "alpine",
+  "terrain": {
+    "height_scale": 1.2,
+    "roughness": 0.9,
+    "water_bias": 1,
+    "tree_density": 0.8,
+    "rock_density": 1.0
+  },
+  "landmark": "both",
+  "captions": [
+    "Mistfall Monastery",
+    "where the fog keeps the hours",
+    "the watchtower still burns",
+    "no road leads here"
+  ]
+}

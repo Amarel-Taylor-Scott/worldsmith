@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "worldsmith"
+version = "0.1.0"
+description = "Seeded 3D voxel worlds: deterministic terrain/biomes/landmarks + a sampled camera flythrough baked into one self-contained WebGL HTML, recordable to video — with an optional Ollama world-brief layer"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Amarel Taylor-Scott" }]
+keywords = ["procedural-generation", "voxel", "3d", "webgl", "terrain", "video", "flythrough", "ollama", "deterministic", "worldgen"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Multimedia :: Video",
+    "Topic :: Multimedia :: Graphics :: 3D Rendering",
+    "Topic :: Games/Entertainment :: Simulation",
+]
+
+[project.optional-dependencies]
+record = ["playwright>=1.40"]
+
+[project.scripts]
+worldsmith = "worldsmith.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["worldsmith*"]
+
+[tool.setuptools.package-data]
+worldsmith = ["engine.js", "template.html"]
