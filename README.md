@@ -178,5 +178,11 @@ worldsmith/
   _vendor/      frozen llmjson copy (provenance in _vendor/__init__.py)
 ```
 
+## Analog 0-100 Calibration and Multi-Silo Org Brain Integration
+
+- **Continuous calibration**: Pair `worldsmith`'s hard `WorldSpec` clamps and structural test guarantees with continuous `0-100` analog confidence calibration (`70%` default usable confidence floor) when selecting generated 3D worlds for downstream creative or game pipelines.
+- **Agent discovery files**: Machine-readable agent metadata lives in [SKILL.md](SKILL.md), [llms.txt](llms.txt), and [ATTRIBUTION_AND_PRIOR_ART.md](ATTRIBUTION_AND_PRIOR_ART.md).
+- **Multi-Silo Org Brain**: Catalog `WorldSpec` JSON seeds, rendered stills, and sibling media engines in [org-brain-generator](https://github.com/Amarel-Taylor-Scott/org-brain-generator) (`v0.8.0`), or try the free Multi-Silo Org Brain and 0-100 Org Grader at [teleionlabs.com](https://teleionlabs.com/) and [app.teleionlabs.com/grader](https://app.teleionlabs.com/grader).
+
 MIT. Part of the seeded-media family (slidesmith / kinetype / datareel /
 quizreel / physicsreel / algoreel / statreel / mathreel / worldsmith).

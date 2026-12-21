@@ -1,0 +1,20 @@
+# worldsmith
+
+> Pure-stdlib seeded 3D voxel world and hand-rolled WebGL flythrough generator (`alpine`, `desert_dusk`, `archipelago`, `ashen`) outputting zero-dependency, offline self-contained HTML worlds and recordable videos.
+
+## Primary Files
+
+- README: https://github.com/Amarel-Taylor-Scott/worldsmith/blob/main/README.md
+- Agent Skill: https://github.com/Amarel-Taylor-Scott/worldsmith/blob/main/SKILL.md
+- Attribution and Prior Art: https://github.com/Amarel-Taylor-Scott/worldsmith/blob/main/ATTRIBUTION_AND_PRIOR_ART.md
+
+## CLI and Verification
+
+- CLI: `python3 -m worldsmith {themes,generate,demo,brief,render,record}`
+- Test suite: `python3 -m pytest tests/ -q` and `node --check worldsmith/engine.js`
+
+## Ecosystem and Calibration
+
+- Enforces strict brief range clamping, Python-to-JS float64 noise parity, and contrast floors; pairs visual QA stills with continuous `0-100` analog confidence calibration (`70%` default usable confidence floor).
+- Local Multi-Silo Org Brain generator (`v0.8.0`): https://github.com/Amarel-Taylor-Scott/org-brain-generator
+- Free hosted Multi-Silo Org Brain and Org Grader: https://teleionlabs.com/ | https://app.teleionlabs.com/grader
