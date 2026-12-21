@@ -1,11 +1,11 @@
 # worldsmith
 
-Seeded 3D voxel worlds → WebGL flythrough → recordable video — a deterministic
+Seeded 3D voxel worlds → WebGL flythrough → recordable video - a deterministic
 core with an optional Ollama "world brief" layer.
 
-One command turns a seed into a complete little world — terrain, biomes,
+One command turns a seed into a complete little world - terrain, biomes,
 water, trees, a watchtower on the summit, a long hall in the meadow, and a
-30-second camera flythrough — baked into **one self-contained HTML file** that
+30-second camera flythrough - baked into **one self-contained HTML file** that
 runs from `file://` with zero external requests, and records to video with the
 bundled recorder.
 
@@ -19,13 +19,13 @@ bundled recorder.
 **Deterministic core (stdlib-only Python).** Everything stateful happens at
 generate time, in Python: fractal-noise terrain, biome banding, collision-aware
 tree/rock placement, landmark prefabs, and a Catmull-Rom camera path sampled at
-8 Hz — all shipped as plain data in a `WorldSpec` JSON. The inlined WebGL
+8 Hz - all shipped as plain data in a `WorldSpec` JSON. The inlined WebGL
 engine uploads those arrays once and interpolates. **Every frame is a pure
 function of t**: seeks are exact, `?fixedstep=1` recording is deterministic,
 and the same seed produces the same HTML byte-for-byte, forever.
 
 **AI layer (optional).** `worldsmith brief` asks a local Ollama model for a
-strict-JSON *world brief* — name, mood, theme, terrain nudges, landmark
+strict-JSON *world brief* - name, mood, theme, terrain nudges, landmark
 choice, captions. Every field is clamped into documented ranges before it
 touches the generator (a hallucinated `height_scale: 900` cannot break a
 world), and the brief is **saved into the spec**, so everything downstream
@@ -36,7 +36,7 @@ regenerates offline, bit-identically, with the AI out of the loop.
 ```bash
 # a world from a seed
 python3 -m worldsmith generate --seed 42 --theme alpine
-# open out/alpine-42.html in a browser — tap to fly
+# open out/alpine-42.html in a browser - tap to fly
 
 # one world per theme
 python3 -m worldsmith demo
@@ -56,7 +56,7 @@ python3 -m worldsmith render out/alpine-42.spec.json
 python3 -m worldsmith record out/alpine-42.html --mode av
 ```
 
-The core has **zero dependencies** — only `record.py` needs playwright, and it
+The core has **zero dependencies** - only `record.py` needs playwright, and it
 can run under any venv that has it.
 
 ## Themes
@@ -69,7 +69,7 @@ can run under any venv that has it.
 | `ashen` | basalt under an ash sky, ember "water" glowing in the cracks | dead spikes | lava |
 
 A theme fixes hue *bands* and terrain character; the seed picks everything
-inside them — one theme never renders the same world twice. Palettes go
+inside them - one theme never renders the same world twice. Palettes go
 through the family's contrast machinery with tested floors (200 seeds/theme):
 caption ink ≥ 7:1 on its backdrop, kicker ≥ 4.5:1, and the waterline is pushed
 apart from sand and rock jointly so the shore always reads.
@@ -87,14 +87,14 @@ landmark: tower | hall | both | none · captions: 3–5 × ≤60 chars
 
 Replies are parsed tolerantly with a frozen vendored copy of
 [llmjson](https://github.com/Amarel-Taylor-Scott/llmjson) (fences, trailing
-commas, truncation — still parses), then clamped. Unknown themes/fields are
+commas, truncation - still parses), then clamped. Unknown themes/fields are
 dropped, out-of-range numbers are pinned to the range edge. Tests never touch
-the network — the transport is monkeypatched to explode, and the fixture brief
+the network - the transport is monkeypatched to explode, and the fixture brief
 covers the whole path offline.
 
 **Live smoke (2026-08-14):** one real call through local Ollama
 (`glm-5.2:cloud`) with the prompt *"a foggy island monastery where the bells
-still ring"* worked on the first try — it returned "Greybell Isle"
+still ring"* worked on the first try - it returned "Greybell Isle"
 (archipelago, single tower, raised waterline, tree density 0.4) with captions
 like *"Bells toll though no hands pull the ropes."* The saved brief regenerated
 bit-identically offline (`build_spec(seed, brief)` equality verified).
@@ -107,11 +107,11 @@ bit-identically offline (`build_spec(seed, brief)` equality verified).
 contract: `?autostart/?seed/?hud/?fixedstep/?loop/?t` +
 `__start/__READY__/__FATAL__/__tick/__seek/__DURATION__`).
 
-- `--mode av` records a **.webm** directly via `canvas.captureStream` — no
+- `--mode av` records a **.webm** directly via `canvas.captureStream` - no
   ffmpeg needed at all.
 - `--mode frames` (offline frame-stepping, the judder-free quality path) needs
   an mp4-capable (libx264) ffmpeg to assemble frames. **This host currently has
-  no such ffmpeg, so recording is webm-only until one is installed** — frames
+  no such ffmpeg, so recording is webm-only until one is installed** - frames
   mode keeps its frames on disk with the exact assemble command printed, and av
   mode ships the webm with a clear message instead of failing.
 - `--shots "5,22"` renders QA stills (verified working headless on this host
@@ -124,12 +124,12 @@ Worlds are silent by design, so the recorder's audio pass is off by default
 
 - **One static vertex buffer** for the whole world: terrain columns emit a top
   face plus only the *exposed* side faces; feature voxels add five faces each.
-  Sun light is baked into vertex colors at build time — per-frame work is a
+  Sun light is baked into vertex colors at build time - per-frame work is a
   camera lerp, ~4 uniforms, and 3 draw calls (sky, world, water) plus caption
   quads. No per-cube draws, no per-frame allocation, no `Math.random`.
 - **Fog is computed per fragment** from interpolated world position.
   (Interpolating the *distance itself* across the big ocean-floor quad
-  overestimated it mid-quad and painted a hard fog seam at the world edge —
+  overestimated it mid-quad and painted a hard fog seam at the world edge -
   a real bug this repo's visual QA caught.)
 - **Water** is a vertex-displaced grid (three summed traveling sines, pure
   `f(x,z,t)`) with crest/sparkle in the fragment shader; `ashen` adds an ember
@@ -138,20 +138,20 @@ Worlds are silent by design, so the recorder's audio pass is off by default
 - **Captions render on the WebGL canvas** (2D-canvas → texture at init), so
   canvas-only capture sees them; backdrop bars guarantee contrast over any sky.
 - **WebGL context loss is survivable**: all GL resources rebuild on
-  `webglcontextrestored` and the current frame redraws — this host runs its
+  `webglcontextrestored` and the current frame redraws - this host runs its
   GPU under real memory pressure, and flythroughs shrug it off.
 - The lattice noise (`hash2`/`vnoise2`/`fbm2`) is one function written twice
   (Python + JS) and pinned **bit-for-bit** under node by the test suite. The
   first version combined coordinates with xor and collided on an antidiagonal
-  family — the spread test caught it; it now combines additively.
+  family - the spread test caught it; it now combines additively.
 
 ## Guarantees (all pinned by the 160-test suite)
 
 - same seed → identical spec (md5) → identical HTML (md5)
-- every seed keeps ≥ 8% dry land and ≥ 4% open water — no empty-ocean worlds
+- every seed keeps ≥ 8% dry land and ≥ 4% open water - no empty-ocean worlds
 - features never overlap, never drown, never float (canopy/roof overhang aside)
 - the camera never teleports (per-sample step bounded) and never clips terrain
-  *or* features — clearance is checked against terrain + feature tops
+  *or* features - clearance is checked against terrain + feature tops
 - Python↔JS noise parity is exact (float64, node-verified)
 - rendered HTML makes zero external requests and escapes `<` in the spec JSON
 - brief clamping: every documented range enforced, garbage dropped, network
@@ -168,7 +168,7 @@ node --check worldsmith/engine.js
 worldsmith/
   gen.py        terrain, biomes, features, landmarks, camera path (the world)
   spec.py       WorldSpec build/validate/round-trip (+ brief application)
-  noise.py      value/fractal noise — mirrored in engine.js, node-pinned
+  noise.py      value/fractal noise - mirrored in engine.js, node-pinned
   palette.py    seeded palettes through the family contrast machinery
   themes.py     the four world engines (hue bands + terrain character)
   brief.py      Ollama world brief → clamped spec inputs (optional AI layer)
@@ -178,11 +178,15 @@ worldsmith/
   _vendor/      frozen llmjson copy (provenance in _vendor/__init__.py)
 ```
 
-## Analog 0-100 Calibration and Multi-Silo Org Brain Integration
+## Multi-Silo Analog 0-100 Org Brain Pipeline & Ecosystem
 
-- **Continuous calibration**: Pair `worldsmith`'s hard `WorldSpec` clamps and structural test guarantees with continuous `0-100` analog confidence calibration (`70%` default usable confidence floor) when selecting generated 3D worlds for downstream creative or game pipelines.
-- **Agent discovery files**: Machine-readable agent metadata lives in [SKILL.md](SKILL.md), [llms.txt](llms.txt), and [ATTRIBUTION_AND_PRIOR_ART.md](ATTRIBUTION_AND_PRIOR_ART.md).
-- **Multi-Silo Org Brain**: Catalog `WorldSpec` JSON seeds, rendered stills, and sibling media engines in [org-brain-generator](https://github.com/Amarel-Taylor-Scott/org-brain-generator) (`v0.8.0`), or try the free Multi-Silo Org Brain and 0-100 Org Grader at [teleionlabs.com](https://teleionlabs.com/) and [app.teleionlabs.com/grader](https://app.teleionlabs.com/grader).
+- **Continuous `0-100%` Analog Confidence Calibration (`70%` Default Usable Confidence)**: Pair `worldsmith`'s hard `WorldSpec` parameter clamps, dry-land/open-water coverage bounds, Catmull-Rom terrain clearance checks, and `--shots` still QA with a continuous `0-100%` (`0-100`) Analog Confidence and Epistemic Contention scale centered on **`70%` (`70/100`) Default Usable Confidence** - retaining clamped or experimental world briefs in the analog creative ledger with their exact `0-100` score rather than discarding seeds behind opaque binary gates.
+- **[org-brain-generator](https://github.com/Amarel-Taylor-Scott/org-brain-generator)** (MIT): Pure-stdlib Multi-Silo Org Brain workspace generator (`v0.8.0`) with continuous `0-100` Analog Confidence, Signal Strength, and Epistemic Contention calibration, SCD2 snapshot deltas, and zero-dependency STDIO + Streamable HTTP `/mcp/v1` MCP server.
+- **[GitHub Portfolio Org Brain Playground](https://amarel-taylor-scott.github.io/playgrounds/github-portfolio-org-brain/)**: Interactive browser playground exploring multi-silo `0-100` analog confidence and contention across open-source repositories.
+- **[GitHub Multi-Silo Org Brain Example](https://teleionlabs.com/examples/github-org-brain)**: Reference walkthrough fusing CodeGraph, DocGraph, and procedural 3D world specs in an analog `0-100` Org Brain.
+- **[0-100 Analog Confidence & Contention Grader](https://teleionlabs.com/grader)**: Live grader scoring world briefs, procedural specifications, and cross-silo epistemic contention on a continuous `0-100%` scale (`70%` Default Usable Confidence).
+- **[Teleion Labs Pricing & Vault Plans](https://teleionlabs.com/pricing)**: Free Sandbox plus Pro, Team, and Agency Multi-Silo Org Brain vaults with hosted remote MCP, vector search, and hybrid knowledge graphs.
+- Agent integration & citations: [SKILL.md](SKILL.md), [llms.txt](llms.txt), [ATTRIBUTION_AND_PRIOR_ART.md](ATTRIBUTION_AND_PRIOR_ART.md), and [LICENSE](LICENSE).
 
 MIT. Part of the seeded-media family (slidesmith / kinetype / datareel /
 quizreel / physicsreel / algoreel / statreel / mathreel / worldsmith).

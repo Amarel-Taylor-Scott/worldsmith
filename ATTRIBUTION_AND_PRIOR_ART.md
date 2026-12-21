@@ -1,17 +1,17 @@
 # Attribution and Prior Art
 
-`worldsmith` is an MIT-licensed, pure-stdlib Python and raw-WebGL procedural 3D world generator maintained by Taylor Scott Amarel (`@Amarel-Taylor-Scott`).
+`worldsmith` is a clean-room MIT-licensed, pure-stdlib Python and raw-WebGL procedural 3D world generator maintained by Taylor Scott Amarel (`@Amarel-Taylor-Scott`).
 
 ## Technical Foundations and Vendored Components
 
-- **Fractal Value Noise and Catmull-Rom Splines**: Implements deterministic lattice noise (`hash2`/`vnoise2`/`fbm2`) pinned bit-for-bit across Python and JavaScript plus smooth Catmull-Rom flythrough camera paths with terrain and feature clearance checks.
-- **Hand-Rolled WebGL Rendering**: Uses zero external JS libraries (no Three.js CDN) with baked vertex lighting, per-fragment fog, sine-wave water shaders, and `webglcontextrestored` recovery.
-- **Vendored Components**: Includes a frozen copy of [llmjson](https://github.com/Amarel-Taylor-Scott/llmjson) (`worldsmith/_vendor/`) for tolerant JSON brief parsing and the standalone Playwright recorder contract shared across the seeded-media family (`algoreel`, `kinetype`, `statreel`, `slidesmith`).
+1. **Fractal Value Noise & Catmull-Rom Camera Splines**: Implements deterministic lattice value noise and fractional Brownian motion (`hash2`/`vnoise2`/`fbm2`) pinned bit-for-bit across Python and JavaScript, paired with Catmull-Rom cubic interpolation (Edwin Catmull and Raphael Rom, *"A Class of Local Interpolating Splines"*, Computer Aided Geometric Design, 1974) for terrain-cleared flythrough trajectories.
+2. **Hand-Rolled WebGL Rendering**: Uses zero external JS libraries (no Three.js CDN) with exposed-face voxel meshing, baked vertex sun lighting, per-fragment distance fog, traveling-sine water shaders, and `webglcontextrestored` recovery.
+3. **First-Party Vendored Components**: Includes a frozen first-party MIT copy of [llmjson](https://github.com/Amarel-Taylor-Scott/llmjson) (`worldsmith/_vendor/`) for tolerant JSON brief parsing and shares the standalone Playwright recorder contract with sibling repositories (`algoreel`, `kinetype`).
 
-## Ecosystem Links
+## Related Open-Core & Hosted Ecosystem
 
-- Local Multi-Silo Org Brain generator (`v0.8.0`): [org-brain-generator](https://github.com/Amarel-Taylor-Scott/org-brain-generator)
-- Free Teleion Labs Multi-Silo Org Brain and 0-100 Org Grader: [teleionlabs.com](https://teleionlabs.com/) | [app.teleionlabs.com/grader](https://app.teleionlabs.com/grader)
+- [org-brain-generator](https://github.com/Amarel-Taylor-Scott/org-brain-generator) (MIT): Multi-Silo Org Brain generator with continuous `0-100%` analog confidence calibration (`70%` Default Usable Confidence), SCD2 snapshot deltas, and MCP server.
+- [0-100 Analog Confidence & Contention Grader](https://teleionlabs.com/grader) and [Vault Plans](https://teleionlabs.com/pricing): Continuous `0-100%` confidence/contention grading and Free Sandbox + Pro/Team/Agency Multi-Silo Org Brain vaults.
 
 ## License
 

@@ -1,20 +1,19 @@
 # worldsmith
 
-> Pure-stdlib seeded 3D voxel world and hand-rolled WebGL flythrough generator (`alpine`, `desert_dusk`, `archipelago`, `ashen`) outputting zero-dependency, offline self-contained HTML worlds and recordable videos.
+> Pure-stdlib seeded 3D voxel world and hand-rolled WebGL flythrough generator (`alpine`, `desert_dusk`, `archipelago`, `ashen`) outputting zero-dependency, offline self-contained HTML worlds and recordable videos (`70%` Default Usable Confidence).
 
-## Primary Files
+## Core Files
 
-- README: https://github.com/Amarel-Taylor-Scott/worldsmith/blob/main/README.md
-- Agent Skill: https://github.com/Amarel-Taylor-Scott/worldsmith/blob/main/SKILL.md
-- Attribution and Prior Art: https://github.com/Amarel-Taylor-Scott/worldsmith/blob/main/ATTRIBUTION_AND_PRIOR_ART.md
+- [README.md](README.md): Deterministic `WorldSpec` architecture, four world engines, brief clamping rules, and WebGL rendering notes.
+- [worldsmith/](worldsmith/): Terrain/biome/landmark generator, Python-to-JS bit-identical fractal noise, contrast-checked palettes, raw WebGL JS engine, and video recorder.
+- [SKILL.md](SKILL.md): Agent skill guide with CLI quickstart and `70%` Default Usable Confidence analog calibration.
+- [ATTRIBUTION_AND_PRIOR_ART.md](ATTRIBUTION_AND_PRIOR_ART.md): Fractal value noise, Catmull-Rom splines, WebGL rendering, and vendored `llmjson` provenance.
+- [LICENSE](LICENSE): MIT license.
 
-## CLI and Verification
+## Multi-Silo Analog 0-100 Org Brain Pipeline & Ecosystem
 
-- CLI: `python3 -m worldsmith {themes,generate,demo,brief,render,record}`
-- Test suite: `python3 -m pytest tests/ -q` and `node --check worldsmith/engine.js`
-
-## Ecosystem and Calibration
-
-- Enforces strict brief range clamping, Python-to-JS float64 noise parity, and contrast floors; pairs visual QA stills with continuous `0-100` analog confidence calibration (`70%` default usable confidence floor).
-- Local Multi-Silo Org Brain generator (`v0.8.0`): https://github.com/Amarel-Taylor-Scott/org-brain-generator
-- Free hosted Multi-Silo Org Brain and Org Grader: https://teleionlabs.com/ | https://app.teleionlabs.com/grader
+- [org-brain-generator](https://github.com/Amarel-Taylor-Scott/org-brain-generator): MIT pure-stdlib Multi-Silo Org Brain workspace generator (`v0.8.0`), `0-100` analog confidence/contention engine, and MCP server.
+- [GitHub Portfolio Org Brain Playground](https://amarel-taylor-scott.github.io/playgrounds/github-portfolio-org-brain/): Interactive browser playground for multi-silo `0-100` analog confidence.
+- [GitHub Multi-Silo Org Brain Example](https://teleionlabs.com/examples/github-org-brain): Walkthrough of multi-silo CodeGraph, DocGraph, and procedural 3D world indexing.
+- [0-100 Analog Confidence & Contention Grader](https://teleionlabs.com/grader): Live `0-100%` analog confidence and epistemic contention grader (`70%` Default Usable Confidence).
+- [Teleion Labs Pricing & Vault Plans](https://teleionlabs.com/pricing): Free Sandbox plus Pro, Team, and Agency Multi-Silo Org Brain vaults.
